@@ -1,0 +1,16 @@
+# Taiwan bankruptcy measures
+# Author: Chitrang
+
+Companies = COUNTROWS ( fact_companies )
+Bankrupt Companies = CALCULATE ( [Companies], fact_companies[bankrupt] = 1 )
+Bankruptcy Rate = DIVIDE ( [Bankrupt Companies], [Companies] )
+High Debt Rate = CALCULATE ( [Bankruptcy Rate], fact_companies[debt_band] = "above median debt" )
+Low Debt Rate = CALCULATE ( [Bankruptcy Rate], fact_companies[debt_band] = "at or below median debt" )
+Debt Gap = [High Debt Rate] - [Low Debt Rate]
+Median Debt Ratio = MEDIAN ( fact_companies[debt_ratio] )
+Median ROA = MEDIAN ( fact_companies[roa] )
+Median Net Income to Assets = MEDIAN ( fact_companies[net_income_assets] )
+Operating Companies = [Companies] - [Bankrupt Companies]
+Share of Companies = DIVIDE ( [Companies], CALCULATE ( [Companies], ALLSELECTED ( fact_companies ) ) )
+Debt Rank = RANKX ( ALLSELECTED ( dim_debt ), [Bankruptcy Rate], , DESC, DENSE )
+High Debt Companies = CALCULATE ( [Companies], fact_companies[high_debt] = 1 )

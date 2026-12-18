@@ -1,0 +1,31 @@
+{
+  "rows": 6819,
+  "bankrupt": 220,
+  "rate": 0.03226279513125092,
+  "debt_median": 0.111406717658796,
+  "debt_bankrupt": 0.187426308310911,
+  "debt_ok": 0.109381140974091,
+  "roa_bankrupt": 0.44132988836347653,
+  "roa_ok": 0.504314337249549,
+  "high_rows": 3409,
+  "high_rate": 0.05984159577588736,
+  "low_rows": 3410,
+  "low_rate": 0.00469208211143695,
+  "current_max": 2750000000.0,
+  "model_auc": 0.8687933884297521,
+  "model_holdout_rows": 1705,
+  "model_features": [
+    "ROA(C) before interest and depreciation before interest",
+    "ROA(A) before interest and % after tax",
+    "ROA(B) before interest and depreciation after tax",
+    "Operating Gross Margin",
+    "Realized Sales Gross Margin",
+    "Operating Profit Rate",
+    "Pre-tax net Interest Rate",
+    "After-tax net Interest Rate",
+    "Non-industry income and expenditure/revenue",
+    "Continuous interest rate (after tax)",
+    "Operating Expense Rate",
+    "Research and development expense rate"
+  ]
+}

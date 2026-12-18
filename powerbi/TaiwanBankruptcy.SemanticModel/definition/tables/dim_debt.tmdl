@@ -1,0 +1,18 @@
+table dim_debt
+
+	column band_key
+		dataType: int64
+		sourceColumn: band_key
+
+	column debt_band
+		dataType: string
+		sourceColumn: debt_band
+
+	partition dim_debt = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\\Users\\angry\\Downloads\\analytics-portfolio\\taiwan-bankruptcy-analytics\\powerbi\\csv\\dim_debt.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+			in
+				Promoted

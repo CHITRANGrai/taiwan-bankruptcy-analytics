@@ -1,0 +1,7 @@
+relationship debt
+	fromColumn: fact_companies.debt_band
+	toColumn: dim_debt.debt_band
+
+relationship outcome
+	fromColumn: fact_companies.bankrupt
+	toColumn: dim_outcome.bankrupt

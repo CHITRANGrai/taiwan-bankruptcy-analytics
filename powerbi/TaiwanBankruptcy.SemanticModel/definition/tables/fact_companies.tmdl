@@ -1,0 +1,41 @@
+table fact_companies
+
+	column company_id
+		dataType: int64
+		sourceColumn: company_id
+
+	column debt_band
+		dataType: string
+		sourceColumn: debt_band
+
+	column debt_ratio
+		dataType: double
+		sourceColumn: debt_ratio
+
+	column roa
+		dataType: double
+		sourceColumn: roa
+
+	column net_income_assets
+		dataType: double
+		sourceColumn: net_income_assets
+
+	column bankrupt
+		dataType: int64
+		sourceColumn: bankrupt
+
+	column high_debt
+		dataType: int64
+		sourceColumn: high_debt
+
+	partition fact_companies = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\\Users\\angry\\Downloads\\analytics-portfolio\\taiwan-bankruptcy-analytics\\powerbi\\csv\\fact_companies.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+			in
+				Promoted
+
+	measure Companies = COUNTROWS(fact_companies)
+	measure Bankruptcy Rate = DIVIDE(CALCULATE(COUNTROWS(fact_companies), fact_companies[bankrupt] = 1), COUNTROWS(fact_companies))
