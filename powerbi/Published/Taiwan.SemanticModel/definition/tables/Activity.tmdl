@@ -1,0 +1,114 @@
+table 'Activity'
+	lineageTag: 733922d4-aa13-54d7-823d-fe9acb7c6cda
+
+	measure 'Bankruptcy rate' = AVERAGE(Activity[Bankruptcy flag])
+		formatString: 0.00%
+		lineageTag: c1cbddf0-617d-523b-b7d8-cfd7e47e0751
+
+	measure 'Companies' = COUNTROWS(Activity)
+		formatString: #,0
+		lineageTag: c0ccb943-a3fb-5217-9616-f19cf0188569
+
+	measure 'Bankruptcies' = SUM(Activity[Bankruptcy flag])
+		formatString: #,0
+		lineageTag: aef18947-c708-5468-ab8d-4fdb2bdff401
+
+	measure 'Median debt' = MEDIAN(Activity[Debt score])
+		formatString: 0.000
+		lineageTag: f605133b-4e5b-55cd-ae33-66251ad919e5
+
+	measure 'Median ROA' = MEDIAN(Activity[ROA score])
+		formatString: 0.000
+		lineageTag: 87779ead-06ab-5795-ac55-46e9d560c561
+
+	measure 'Median income score' = MEDIAN(Activity[Income score])
+		formatString: 0.000
+		lineageTag: 99e23d44-2b82-5399-97b1-f151ef108eba
+
+	measure 'Above median debt' = SUM(Activity[High debt flag])
+		formatString: #,0
+		lineageTag: af7a488e-81a1-5727-91c9-7b4d79c84a7a
+
+	measure 'High debt share' = AVERAGE(Activity[High debt flag])
+		formatString: 0.00%
+		lineageTag: 2816dd51-f2bd-560c-9920-f5a40d92b966
+
+	measure 'Average debt' = AVERAGE(Activity[Debt score])
+		formatString: 0.000
+		lineageTag: da1558d7-17a0-5956-b8d2-c2845c2c6056
+
+	measure 'Average income score' = AVERAGE(Activity[Income score])
+		formatString: 0.000
+		lineageTag: 2e4a5156-226c-5a5b-affa-0293d286d409
+
+	measure 'Minimum ROA' = MIN(Activity[ROA score])
+		formatString: 0.000
+		lineageTag: 954af4c2-e2c2-56e9-a184-539396c7a1f0
+
+	measure 'Maximum ROA' = MAX(Activity[ROA score])
+		formatString: 0.000
+		lineageTag: 72ee010d-9653-5727-82a1-bc7af00815f4
+
+	column 'Record'
+		dataType: int64
+		lineageTag: f26fa7d0-a5f1-5a1a-8e4f-fb4198ea1d14
+		summarizeBy: none
+		sourceColumn: Record
+
+	column 'ROA quartile'
+		dataType: string
+		lineageTag: 8b51ff7b-fb52-5cd5-b58e-0e218d92dc00
+		summarizeBy: none
+		sourceColumn: ROA quartile
+
+	column 'Debt band'
+		dataType: string
+		lineageTag: bdf2ba70-626a-5a4d-9626-03fb846afd1d
+		summarizeBy: none
+		sourceColumn: Debt band
+
+	column 'Income band'
+		dataType: string
+		lineageTag: 34943af3-3f94-5a8d-97bd-7436ff90ded8
+		summarizeBy: none
+		sourceColumn: Income band
+
+	column 'ROA score'
+		dataType: double
+		lineageTag: a854ecc0-749b-58ae-9b84-39850bcb57a6
+		summarizeBy: none
+		sourceColumn: ROA score
+
+	column 'Debt score'
+		dataType: double
+		lineageTag: 1d6738a8-fb27-56cf-8352-3213a6526a2c
+		summarizeBy: none
+		sourceColumn: Debt score
+
+	column 'Income score'
+		dataType: double
+		lineageTag: f24df0ea-82eb-5ff9-9c48-3fc95a72dc20
+		summarizeBy: none
+		sourceColumn: Income score
+
+	column 'Bankruptcy flag'
+		dataType: int64
+		lineageTag: 2c70db3d-9f30-557f-b6e0-8283ce1c9d33
+		summarizeBy: none
+		sourceColumn: Bankruptcy flag
+
+	column 'High debt flag'
+		dataType: int64
+		lineageTag: 529bca14-6a9a-5783-845e-d8e39d7c591f
+		summarizeBy: none
+		sourceColumn: High debt flag
+
+	partition 'Activity' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\taiwan-bankruptcy-analytics\powerbi\Published\csv\Activity.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Record", Int64.Type}, {"ROA quartile", type text}, {"Debt band", type text}, {"Income band", type text}, {"ROA score", type number}, {"Debt score", type number}, {"Income score", type number}, {"Bankruptcy flag", Int64.Type}, {"High debt flag", Int64.Type}}, "en-US")
+			in
+				Typed

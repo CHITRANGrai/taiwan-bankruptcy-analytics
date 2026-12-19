@@ -1,0 +1,11 @@
+relationship 2a3b0b16-0770-523a-be19-769e2d96bde2
+	fromColumn: Activity.'ROA quartile'
+	toColumn: Axis1.'ROA quartile'
+
+relationship 32761098-9044-5786-b278-255a8e27bceb
+	fromColumn: Activity.'Debt band'
+	toColumn: Axis2.'Debt band'
+
+relationship b36b3629-79b3-51c9-bd26-d0a2a02af4eb
+	fromColumn: Activity.'Income band'
+	toColumn: Axis3.'Income band'

@@ -1,0 +1,18 @@
+table 'Axis2'
+	lineageTag: 47da039a-17f4-52dd-9511-53dec7c51339
+
+	column 'Debt band'
+		dataType: string
+		lineageTag: 4156f18b-c269-5d29-8776-932d105a14b2
+		summarizeBy: none
+		sourceColumn: Debt band
+
+	partition 'Axis2' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\taiwan-bankruptcy-analytics\powerbi\Published\csv\Axis2.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Debt band", type text}}, "en-US")
+			in
+				Typed

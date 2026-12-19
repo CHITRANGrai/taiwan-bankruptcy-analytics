@@ -1,0 +1,70 @@
+[
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Bankruptcy rate], \"m1\", [Companies], \"m2\", [Bankruptcies], \"m3\", [Median debt], \"m4\", [Median ROA], \"m5\", [Median income score], \"m6\", [Above median debt], \"m7\", [High debt share], \"m8\", [Average debt], \"m9\", [Average income score], \"m10\", [Minimum ROA], \"m11\", [Maximum ROA]))",
+    "expected": [
+      0.03226279513125092,
+      6819.0,
+      220.0,
+      0.111406717658796,
+      0.502705601325988,
+      0.810619042075101,
+      3409.0,
+      0.4999266754656108,
+      0.11317708497306007,
+      0.8077602200365486,
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Bankruptcy rate], \"m1\", [Companies], \"m2\", [Bankruptcies], \"m3\", [Median debt], \"m4\", [Median ROA], \"m5\", [Median income score], \"m6\", [Above median debt], \"m7\", [High debt share], \"m8\", [Average debt], \"m9\", [Average income score], \"m10\", [Minimum ROA], \"m11\", [Maximum ROA]), Axis1[ROA quartile] = \"Q1 low\")",
+    "expected": [
+      0.10427650849443468,
+      1707.0,
+      178.0,
+      0.127762493575596,
+      0.451226051772047,
+      0.778886574987406,
+      1031.0,
+      0.60398359695372,
+      0.127584747091779,
+      0.7657751910294918,
+      0.0,
+      0.476527080388047
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Bankruptcy rate], \"m1\", [Companies], \"m2\", [Bankruptcies], \"m3\", [Median debt], \"m4\", [Median ROA], \"m5\", [Median income score], \"m6\", [Above median debt], \"m7\", [High debt share], \"m8\", [Average debt], \"m9\", [Average income score], \"m10\", [Minimum ROA], \"m11\", [Maximum ROA]), Axis2[Debt band] = \"at or below median debt\")",
+    "expected": [
+      0.00469208211143695,
+      3410.0,
+      16.0,
+      0.0728905281615624,
+      0.514307999805002,
+      0.817219192694832,
+      0.0,
+      0.0,
+      0.07009872192822629,
+      0.8164434175250427,
+      0.0242772875737337,
+      0.97153024911032
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Bankruptcy rate], \"m1\", [Companies], \"m2\", [Bankruptcies], \"m3\", [Median debt], \"m4\", [Median ROA], \"m5\", [Median income score], \"m6\", [Above median debt], \"m7\", [High debt share], \"m8\", [Average debt], \"m9\", [Average income score], \"m10\", [Minimum ROA], \"m11\", [Maximum ROA]), Axis3[Income band] = \"At or below median\")",
+    "expected": [
+      0.06304985337243402,
+      3410.0,
+      215.0,
+      0.128215980893068,
+      0.476868327402135,
+      0.7967498491931705,
+      2100.0,
+      0.6158357771260997,
+      0.1269920793541631,
+      0.7833181778970335,
+      0.0,
+      0.596597279773802
+    ]
+  }
+]

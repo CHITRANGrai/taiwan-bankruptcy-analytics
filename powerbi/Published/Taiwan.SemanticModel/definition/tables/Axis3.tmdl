@@ -1,0 +1,18 @@
+table 'Axis3'
+	lineageTag: c5776ca8-9e69-522f-ba46-7773f1c9455a
+
+	column 'Income band'
+		dataType: string
+		lineageTag: 7f5a1f17-cc81-5678-ad3c-f45498c9d747
+		summarizeBy: none
+		sourceColumn: Income band
+
+	partition 'Axis3' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\taiwan-bankruptcy-analytics\powerbi\Published\csv\Axis3.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Income band", type text}}, "en-US")
+			in
+				Typed
